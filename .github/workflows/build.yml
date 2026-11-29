@@ -19,6 +19,9 @@ jobs:
           M=android/app/src/main/AndroidManifest.xml
           sed -i 's#<activity#<activity android:screenOrientation="sensorLandscape"#' $M
           sed -i 's#android:label="[^"]*"#android:label="Typing Practice"#' $M
+      - run: |
+          cat gradle_fix.kts android/build.gradle.kts > /tmp/b.kts
+          mv /tmp/b.kts android/build.gradle.kts
       - run: flutter pub get
       - run: flutter build apk --release
       - uses: actions/upload-artifact@v4
